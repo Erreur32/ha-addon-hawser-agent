@@ -1,7 +1,9 @@
 name: Hawser Agent
 slug: hawser
-version: "1.1.7"
+version: "1.2.3"
+stage: experimental
 description: Hawser agent for Dockhand (Edge mode)
+url: https://github.com/tiagoagueda/ha-addon-hawser-agent
 
 arch:
   - amd64
@@ -10,14 +12,11 @@ arch:
 startup: services
 boot: auto
 
+docker_api: true
+apparmor: true
 
-# 🔴 FORMAT HA 2026 (LISTE OBLIGATOIRE)
-privileged:
-  - SYS_ADMIN
-
-# ⚠️ map docker_socket ignoré en 2026 → on l’enlève
-# map:
-#   - docker_socket
+ports:
+  2376/tcp: 2376
 
 host_network: false
 
